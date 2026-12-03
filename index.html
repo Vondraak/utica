@@ -107,22 +107,24 @@ const data=[
   ["CO detector in utility room","Next to the furnace and water heater.","~$25",25],
   ["Water heater vent check","See where the aluminum vent goes; incense draft test at the draft hood. Liner if it is orphaned in the chimney.",""],
   ["Asbestos test before any demo","Glue-up ceiling tiles and any old floor tile.","$30 to $50 a sample",80]]},
- {name:"Mice and sealing",items:[
-  ["Set snap traps","Utility room and garage, along the walls. Keep a few out year-round.","~$15",15],
+ {name:"Pests and sealing",items:[
+  ["Set snap traps to confirm no mice","Bats found in the front wood structure were the likely wall scratching. Traps along the walls in the utility room and garage; check after 2 to 3 weeks. Keep a few out year-round.","Traps on hand"],
   ["Seal the rim joist","Copper mesh plus Pestblock foam around the whole lower-level perimeter.",""],
-  ["Seal exterior gaps","Siding-to-block gap, AC line set, coax hole (silicone glob), garage jamb at slab, underside of the bump-out.",""],
+  ["Seal the low exterior gaps","Siding-to-block gap, AC line set, coax hole (silicone glob), garage jamb at slab, underside of the bump-out. Leave anything high until bats are ruled out.",""],
+  ["Check the attic and front wall for bats","Before sealing anything high, since bats may be hibernating inside.",""],
+  ["Bat exclusion if they are inside","In spring, not June to July. Seal the high gaps after.","If needed",0],
+  ["Screen the furnace intake","1/2 in. galvanized hardware cloth over the PVC combustion-air intake only, never the exhaust, elbow facing down. Check the Carrier manual allows a screen first.",""],
   ["Check garage corner droppings","Dark specks on the concrete below the garage corner.",""],
-  ["Egress window well","Clean out the leaves, add a cover that still opens from inside.",""],
-  ["Exclusion company if traps keep hitting","After 2 to 3 weeks of catches.","$800 to $2k (if needed)",0]]},
+  ["Egress window well","Clean out the leaves, add a cover that still opens from inside.",""]]},
  {name:"Roof and attic",items:[
-  ["Open the attic hatch and inspect","Stains, soft decking, droppings, vermiculite. Explains the bowing seen by drone.",""],
+  ["Open the attic hatch and inspect","Stains, soft decking, droppings, vermiculite, and any sign of bats. Explains the bowing seen by drone.",""],
   ["Roof quotes this winter, install in spring","Get a per-sheet decking price in writing; screen gable and soffit vents.","Materials ~$4.2k to $5.2k",4700],
-  ["Blow-in attic insulation","Air seal first, baffles at soffits, target R-49 to R-60, insulate the hatch. Check Xcel and CenterPoint rebates.","A few hundred DIY",400]]},
+  ["Blow-in attic insulation","Clean out any bat droppings, then air seal, baffles at soffits, target R-49 to R-60, insulate the hatch. Check Xcel and CenterPoint rebates.","A few hundred DIY",400]]},
  {name:"Exterior",items:[
   ["Seal concrete gap by the garage","Sikaflex self-leveling plus backer rod. Needs 40°F or warmer.","~$40",40],
   ["Patch rotted siding spots","By the deck step and window well, garage jamb, garage corner, behind the rain barrel.",""],
   ["Gutters and downspouts","Check the gutter above the egress window; move rain barrel splash off the siding.",""],
-  ["Replace siding with steel","About 2,000 sq ft of vertical siding. Ask for rodent screen at the bottom and an RRP lead-certified crew. Bundle with the roof.","$20k to $32k installed",26000],
+  ["Replace siding: LP SmartSide or steel (undecided)","About 2,000 sq ft of vertical siding. Steel $20k to $32k installed; LP SmartSide pro install $25k to $35k. The total uses steel's midpoint. Ask for rodent screen at the bottom and an RRP lead-certified crew. Bundle with the roof.","$20k to $35k installed",26000],
   ["Remove planter boxes along the side of the house","Gets soil and moisture away from the siding and foundation, and removes cover for mice.",""]]},
  {name:"Plumbing and basement",items:[
   ["Sewer line camera inspection","Old clay or cast iron line; roots or cracks.","$200 to $300",250],
@@ -132,7 +134,7 @@ const data=[
  {name:"Master bathroom",items:[
   ["Master bathroom remodel","Budgeted at $8,000. Asbestos test old tile before demo.","~$8,000",8000]]},
  {name:"Stairs and garage",items:[
-  ["Banister on the open side of the stairs","Prefinished black or cable, up the open side and along the landing. A safety item.","~$1,000",1000],
+  ["Banister on the open side of the stairs","Fiberon CitySide prefinished black aluminum, 36 in., up the open side and along the landing. Measure the landing to pick the level kit. A safety item.","$700 to $900 (budget ~$1,000)",1000],
   ["Built-in garage workbench","","~$2,000",2000]]}
 ]},
 {cat:"cos",title:"Cosmetic",blurb:"Looks and comfort. Do these as time and money allow.",groups:[
@@ -162,8 +164,8 @@ document.getElementById("tcos").textContent=usd(cs);
 const done=[
  {k:"fix",h:"Fix / functional",items:[["New Carrier HVAC system",4000],["New garage door",5000],["New front door",2000],["Kitchen sink, faucet and P-trap",600],["Light fixtures",400],["New toilet install and bathroom plumbing fixtures",750],["Garage electrical",1500]]},
  {k:"cos",h:"Cosmetic",items:[["Carpet",9000],["Interior painting (pro)",3500],["Over-the-range microwave",350],["Stairs refinished",500]]},
- {k:"fur",h:"Furnishings",items:[["Couch",7000]]},
- {k:"tool",h:"Misc DIY fixes, tools and supplies",t:4000,items:[["Toilet leak above the breaker panel",0],["Rewired all the switches",0],["New outlets throughout the house",0],["Tools and supplies for these jobs",0]]}];
+ {k:"fur",h:"Furnishings and appliances",items:[["Couch",7000],["LG washer and dryer",2200]]},
+ {k:"tool",h:"Misc DIY fixes, tools and supplies",t:4000,items:[["Toilet leak above the breaker panel",0],["Kitchen 1 arc fault fixed",0],["Rotted front wood structure cut down",0],["Rewired all the switches",0],["New outlets throughout the house",0],["Tools and supplies for these jobs",0]]}];
 const dsum=g=>g.t??g.items.reduce((a,i)=>a+i[1],0);
 const spent=done.reduce((a,g)=>a+dsum(g),0);
 document.getElementById("donecols").innerHTML=done.map(g=>`<div><h4 class="${g.k}h"><span>${esc(g.h)}</span><span>${usd(dsum(g))}</span></h4><ul class="donelist">${g.items.map(i=>`<li><span>${esc(i[0])}</span><span>${i[1]?usd(i[1]):""}</span></li>`).join("")}</ul></div>`).join("");
